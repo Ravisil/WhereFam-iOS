@@ -1,21 +1,21 @@
 {
   "private": true,
-  "name": "bare-ios",
+  "name": "bare-android",
   "version": "1.0.0",
-  "description": "Example of embedding Bare in an iOS application",
+  "description": "Example of embedding Bare in an Android application",
   "scripts": {
     "test": "prettier . --check"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/holepunchto/bare-ios.git"
+    "url": "git+https://github.com/holepunchto/bare-android.git"
   },
   "author": "Holepunch",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/holepunchto/bare-ios/issues"
+    "url": "https://github.com/holepunchto/bare-android/issues"
   },
-  "homepage": "https://github.com/holepunchto/bare-ios#readme",
+  "homepage": "https://github.com/holepunchto/bare-android#readme",
   "devDependencies": {
     "bare-link": "^1.4.1",
     "bare-pack": "^1.4.1",

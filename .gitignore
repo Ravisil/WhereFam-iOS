@@ -1,11 +1,9 @@
+.gradle/
+.cxx/
+.idea/
 build/
 prebuilds/
 node_modules/
-Info.plist
+local.properties
 *.bundle
 *.zip
-*.xcodeproj
-.DS_Store
-.DS_Store?
-.package-lock.json
-.env
