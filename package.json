@@ -1,10 +1,11 @@
 {
   "private": true,
-  "name": "bare-ios",
+  "name": "bare-android",
   "version": "1.0.0",
-  "description": "Example of embedding Bare in an iOS application",
+  "description": "Example of embedding Bare in an Android application",
   "scripts": {
-    "test": "prettier . --check"
+    "test": "prettier . --check",
+    "android": "bare-pack --preset android --base . --out android/app/src/main/assets/app.bundle js/app.js"
   },
   "repository": {
     "type": "git",

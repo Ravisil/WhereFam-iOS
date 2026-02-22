@@ -1,6 +1,6 @@
 name: WhereFam
 include:
-  - app/addons/addons.yml
+  - ios/addons/addons.yml
 
 packages:
   ConcentricOnboarding:
@@ -34,7 +34,7 @@ targets:
         OTHER_LDFLAGS: "$(inherited) -weak_framework SwiftUICore"
 
     info:
-      path: app/Info.plist
+      path: ios/Info.plist
       properties:
         CFBundleDisplayName: "WhereFam"
         CFBundleShortVersionString: "1.0.0"
@@ -58,7 +58,7 @@ targets:
         UIRequiresFullScreen: true
 
     entitlements:
-      path: app/WhereFam.entitlements
+      path: ios/WhereFam.entitlements
       properties:
         aps-environment: development
         com.apple.security.application-groups:
@@ -69,11 +69,11 @@ targets:
       - inAppPurchase: true
       - pushNotifications: true 
 
-    appIcon: app/Assets.xcassets/AppIcon.appIconset
+    appIcon: ios/Assets.xcassets/AppIcon.appIconset
     dependencies:
       - package: ConcentricOnboarding
       - package: BareKit
-      - framework: app/frameworks/BareKit.xcframework
+      - framework: ios/frameworks/BareKit.xcframework
       - target: NotificationServiceExtension
       - package: MapLibreNative
         product: MapLibre
@@ -84,55 +84,55 @@ targets:
         product: SQLite
 
     sources:
-      - path: app/App.swift
-      - path: app/AppDelegate.swift
-      - path: app/app.bundle
-      - path: app/Assets.xcassets
-      - path: app/NotificationService.swift
-      - path: app/push.bundle
-      - path: app/style.json
-      # - path: app/WhereFam.storekit
-      - path: app/LaunchScreen.storyboard
+      - path: ios/App.swift
+      - path: ios/AppDelegate.swift
+      - path: ios/app.bundle
+      - path: ios/Assets.xcassets
+      - path: ios/NotificationService.swift
+      - path: ios/push.bundle
+      - path: ios/style.json
+      # - path: ios/WhereFam.storekit
+      - path: ios/LaunchScreen.storyboard
 
-      - path: app/Core/Root/ContentView.swift
-        group: app/Core/Root
+      - path: ios/Core/Root/ContentView.swift
+        group: ios/Core/Root
 
-      - path: app/Core/Home/View/PeopleView.swift
-        group: app/Core/Home/View
-      - path: app/Core/Home/View/HomeView.swift
-      - path: app/Core/Home/View/ProvideFeedbackView.swift
-      - path: app/Core/Home/View/ShareIDView.swift
-      - path: app/Core/Home/View/SimpleMapView.swift
-      - path: app/Core/Home/View/ThanksView.swift
+      - path: ios/Core/Home/View/PeopleView.swift
+        group: ios/Core/Home/View
+      - path: ios/Core/Home/View/HomeView.swift
+      - path: ios/Core/Home/View/ProvideFeedbackView.swift
+      - path: ios/Core/Home/View/ShareIDView.swift
+      - path: ios/Core/Home/View/SimpleMapView.swift
+      - path: ios/Core/Home/View/ThanksView.swift
 
-      - path: app/Core/Onboarding/View/FifthPageView.swift
-        group: app/Core/Onboarding/View
-      - path: app/Core/Onboarding/View/FirstPageView.swift
-      - path: app/Core/Onboarding/View/FourthPageView.swift
-      - path: app/Core/Onboarding/View/SecondPageView.swift
-      - path: app/Core/Onboarding/View/SixthPageView.swift
-      - path: app/Core/Onboarding/View/ThirdPageView.swift
+      - path: ios/Core/Onboarding/View/FifthPageView.swift
+        group: ios/Core/Onboarding/View
+      - path: ios/Core/Onboarding/View/FirstPageView.swift
+      - path: ios/Core/Onboarding/View/FourthPageView.swift
+      - path: ios/Core/Onboarding/View/SecondPageView.swift
+      - path: ios/Core/Onboarding/View/SixthPageView.swift
+      - path: ios/Core/Onboarding/View/ThirdPageView.swift
 
-      - path: app/Core/IPC/IPCViewModel.swift
-        group: app/Core/IPC
-      - path: app/Core/IPC/Worker.swift
+      - path: ios/Core/IPC/IPCViewModel.swift
+        group: ios/Core/IPC
+      - path: ios/Core/IPC/Worker.swift
 
-      - path: app/js/app.js
-        group: app/js
-      - path: app/js/push.js
-      - path: app/js/constants.js
-      - path: app/js/hyperbee-manager.js
-      - path: app/js/hyperswarm-manager.js
-      - path: app/js/map-manager.js
-      - path: app/js/ipc.js
-      - path: app/js/location-manager.js
+      - path: js/app.js
+        group: js
+      - path: js/push.js
+      - path: js/constants.js
+      - path: js/hyperbee-manager.js
+      - path: js/hyperswarm-manager.js
+      - path: js/map-manager.js
+      - path: js/ipc.js
+      - path: js/location-manager.js
 
-      - path: app/Manager/LocationManager.swift
-        group: app/Manager
-      - path: app/Manager/SQLiteManager.swift
+      - path: ios/Manager/LocationManager.swift
+        group: ios/Manager
+      - path: ios/Manager/SQLiteManager.swift
 
-      - path: app/Models/People.swift
-        group: app/Models
+      - path: ios/Models/People.swift
+        group: ios/Models
 
     # configs:
     #   Release:
@@ -145,20 +145,20 @@ targets:
           script: |
             PATH="${PATH}" "${PWD}/node_modules/.bin/bare-link" \
               --preset ios\
-              --out ${PWD}/app/addons \
+              --out ${PWD}/ios/addons \
               ${PWD}
         - name: Pack
           script: |
             PATH="${PATH}" "${PWD}/node_modules/.bin/bare-pack" \
               --preset ios\
               --base ${PWD} \
-              --out ${PWD}/app/app.bundle \
-              ${PWD}/app/js/app.js
+              --out ${PWD}/ios/app.bundle \
+              ${PWD}/js/app.js
             PATH="${PATH}" "${PWD}/node_modules/.bin/bare-pack" \
               --preset ios\
               --base ${PWD} \
-              --out ${PWD}/app/push.bundle \
-              ${PWD}/app/js/push.js
+              --out ${PWD}/ios/push.bundle \
+              ${PWD}/js/push.js
 
   NotificationServiceExtension:
     type: app-extension
@@ -169,7 +169,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.wherefam.ios.NotificationServiceExtension
         SWIFT_VERSION: 5.0
     info:
-      path: app/NotificationServiceExtension.Info.plist
+      path: ios/NotificationServiceExtension.Info.plist
       properties:
         CFBundleDisplayName: "WhereFam"
         CFBundleShortVersionString: "1.0.0"
@@ -179,16 +179,16 @@ targets:
           NSExtensionPointIdentifier: com.apple.usernotifications.service
           NSExtensionPrincipalClass: NotificationServiceExtension.NotificationService
     entitlements:
-      path: app/NotificationServiceExtension.entitlements
+      path: ios/NotificationServiceExtension.entitlements
       properties:
         com.apple.security.application-groups:
           - group.com.wherefam.ios
         # com.apple.developer.usernotifications.filtering: true
     dependencies:
-      - framework: app/frameworks/BareKit.xcframework
+      - framework: ios/frameworks/BareKit.xcframework
       - package: BareKit
     sources:
-      - path: app/NotificationService.swift
-      - path: app/js/push.js
-      - path: app/push.bundle
+      - path: ios/NotificationService.swift
+      - path: js/push.js
+      - path: ios/push.bundle
         optional: true
