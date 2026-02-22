@@ -3,17 +3,16 @@
   <img src="images/Mobile.png" alt="Image 2" width="200" />
 </p>
 
-<div align="center">
-  <a href="https://apps.apple.com/us/app/wherefam/id6749550634?itscg=30200&itsct=apps_box_badge&mttnsubad=6749550634" style="display: inline-block;">
-    <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1756684800" alt="Download on the App Store" style="width: 120px; height: 52px; vertical-align: middle; object-fit: contain;" />
-  </a>
-</div>
+# WhereFam (Android)
 
+This is the Android version of the WhereFam application, enabling real-time location sharing without relying on the cloud, utilizing a peer-to-peer (P2P) connection using the Holepunch stack.
 
 ## About
-The goal of the project is to enable real-time location sharing without relying on the cloud, utilizing a peer-to-peer (P2P) connection instead!! This was possible due to hard work of [Holepunch](https://holepunch.to/) Team ([Mathias](https://github.com/mafintosh) huge credits to him for his dedication in P2P space, [Lord Kasper](https://github.com/kasperisager), [Sean](https://github.com/lejeunerenard) and sorry to others if I have forgotten to mention)
+
+The goal of the project is to enable real-time location sharing without relying on the cloud, utilizing a peer-to-peer (P2P) connection instead!! This was possible due to hard work of [Holepunch](https://holepunch.to/) Team.
 
 ## Roadmap
+
 - [ ] Group Based location sharing
 - [ ] Places alerts
 - [ ] Location History
@@ -21,50 +20,46 @@ The goal of the project is to enable real-time location sharing without relying 
 - [ ] SOS alerts / Emergency services
 
 ## Chat
+
 - [ ] Download [Keet](https://keet.io)
 - [ ] Copy the invite below and join the room
- 
+
 ```plaintext
 pear://keet/yfou1k336h5ieixwah4qjxsbx1x889fnefmfkr3o6e5amwfqqjy343qk8ze35f8mbtu4podrmpqm3tqfnc1a3xphpe5btjsinxurjsq17omodj3jne9ho3xmh5g6gqkhtu1gq5uhk1mt9x88a9q1jgfhbumanye
 ```
 
 ## Building
-- [ ] Clone the project
-- [ ] Follow the steps below
-- [ ] Don't forget to run `npm install`
 
-To keep the build process fast and efficient, the project relies on a Bare Kit prebuild being available in the [`app/frameworks/`](app/frameworks) directory. Prior to building the project, you must therefore either clone and compile Bare Kit from source, or download the latest prebuild from GitHub. The latter is easily accomplished using the [GitHub CLI](https://cli.github.com):
+To build the project:
 
-```console
-gh release download --repo holepunchto/bare-kit <version>
-```
+1.  Install dependencies:
 
-Unpack the resulting `prebuilds.zip` archive and move `ios/BareKit.xcframework` into [`app/frameworks/`](app/frameworks). When finished, generate the Xcode project files using <https://github.com/yonaskolb/XcodeGen>:
+    ```console
+    npm install
+    ```
 
-```console
-xcodegen generate
-```
+2.  Build using Gradle:
 
-Then, either open the project in Xcode or build it from the commandline:
+    ```console
+    ./gradlew build
+    ```
 
-```console
-xcodebuild -scheme App build
-```
+    Or open the project in Android Studio.
+
+### Prerequisites
+
+- Android SDK
+- Android NDK (version specified in `app/build.gradle`, e.g., 27.2.12479018)
+- Bare Kit (already placed in `app/libs/bare-kit`)
 
 ### Addons
 
-Native addons will be linked into [`app/addons/`](app/addons) as part of the build process and must be referenced in [`app/addons/addons.yml`](app/addons/addons.yml) to ensure that Xcode copies them to the final app bundle. After installing `bare-addon` v1.2.3, for example, do:
+Native addons will be linked into `app/src/main/addons` as part of the build process.
 
-```diff
- targets:
-   App:
--    dependencies: []
-+    dependencies:
-+      - framework: bare-addon.1.2.3.xcframework
-```
+## Migration Note
 
-Make sure to regenerate the project files after editing the addons list:
+This repository has been ported from iOS to Android. The core JavaScript logic (Hypercore stack) is preserved in `app/src/main/js`. However, the native Android implementation (UI, Location Services, IPC bridge) requires further development to match the iOS functionality.
 
-```console
-xcodegen generate
-```
+- **UI**: Currently uses a basic activity. Native UI needs to be implemented.
+- **Location**: Location services need to be hooked up to `location-manager.js` via IPC.
+- **IPC**: The IPC mechanism needs to be bridged between Kotlin and `ipc.js`.
