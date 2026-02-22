@@ -1,0 +1,2 @@
+rootProject.name = "WhereFam"
+include ':app'
